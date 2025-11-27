@@ -1,0 +1,11 @@
+{
+  "watch": ["."],
+  "ext": "js,json,env",
+  "ignore": ["node_modules", ".git", "logs", "tmp"],
+  "exec": "node server.js",
+  "delay": "200ms",
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "legacyWatch": true
+}

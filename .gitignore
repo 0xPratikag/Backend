@@ -1,0 +1,21 @@
+@'
+node_modules/
+dist/
+build/
+.tmp/
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+'@ | Out-File -Encoding utf8 .gitignore
+
+# Secrets
+.env
+.env.*
+.evn
+*.pem
+
+.env
+.env.local
+*.pem
+".env" 
+"utils/hotelbooking-app-1d34f-ed108df66382.json" 

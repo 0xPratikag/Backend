@@ -1,0 +1,20 @@
+// utils/generateUniquePid.js
+const Case = require("../models/Roles/Admin/Case");
+
+function pad(n, width = 6) {
+  const s = String(n);
+  return s.length >= width ? s : "0".repeat(width - s.length) + s;
+}
+
+module.exports = async function generateUniquePid() {
+  // Example: PID-25-000123 (YY + counter)
+  const yy = new Date().getFullYear().toString().slice(-2);
+
+  // You could maintain a separate counters collection for atomicity.
+  // For simplicity, derive from count this year (not collision-proof in high concurrency).
+  const start = new Date(`${new Date().getFullYear()}-01-01T00:00:00.000Z`);
+  const end = new Date(`${new Date().getFullYear()}-12-31T23:59:59.999Z`);
+  const count = await Case.countDocuments({ createdAt: { $gte: start, $lte: end } });
+  const seq = pad(count + 1);
+  return `PID-${yy}-${seq}`;
+};
